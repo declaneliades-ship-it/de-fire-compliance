@@ -1348,6 +1348,16 @@ a:hover { color: var(--color-accent-light); }
     font-size: 0.78rem !important;
 }
 
+.footer-about a {
+    color: rgba(255,255,255,0.66);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-about a:hover {
+    color: var(--color-white);
+}
+
 .footer-founder {
     display: flex;
     align-items: flex-start;
