@@ -555,6 +555,10 @@
                 return res.json();
             })
             .then(function () {
+                if (typeof window.gtag === 'function') {
+                    window.gtag('event', 'checklist_download', { role: role || 'not-specified' });
+                    window.gtag('event', 'generate_lead', { lead_type: 'checklist', lead_role: role || 'not-specified', source_page: '/fire-compliance-checklist' });
+                }
                 document.getElementById('gateForm').style.display = 'none';
                 document.getElementById('gateSuccess').classList.add('visible');
             })

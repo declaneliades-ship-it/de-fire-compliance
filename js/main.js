@@ -132,6 +132,12 @@ document.addEventListener('DOMContentLoaded', function () {
     // --- Contact form handling ---
     var contactForm = document.getElementById('contactForm');
 
+    function trackGaEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+        }
+    }
+
     if (contactForm) {
         var formError = document.createElement('div');
         formError.className = 'form-error';
@@ -189,6 +195,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 trackGaEvent('enquiry_submit', {
                     source_page: window.location.pathname,
                     service_type: payload.service || 'general-enquiry'
+                });
+                trackGaEvent('generate_lead', {
+                    lead_type: 'enquiry',
+                    lead_sector: payload.sector || 'not-specified',
+                    source_page: window.location.pathname
                 });
 
                 contactForm.innerHTML =

@@ -738,6 +738,7 @@
                     callback_requested: callbackChecked ? 'yes' : 'no',
                     site_visit_requested: siteVisitChecked ? 'yes' : 'no'
                 });
+                trackGaEvent('generate_lead', { lead_type: 'quote', source_page: '/quote-calculator' });
 
                 if (callbackChecked) {
                     trackGaEvent('callback_request_submit', {
