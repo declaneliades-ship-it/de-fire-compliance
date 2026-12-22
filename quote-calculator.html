@@ -476,7 +476,7 @@
             <div style="text-align: center; margin-bottom: 2.5rem;">
                 <span class="section-tag">Pricing</span>
                 <h2 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.75rem;">Simple, Transparent Pricing</h2>
-                <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto; line-height: 1.7;">No hidden fees. No call-out charges. Just clear per-door rates based on the size of your project.</p>
+                <p style="color: var(--color-text-light); max-width: 600px; margin: 0 auto; line-height: 1.7;">No hidden fees. No call-out charges. A single flat entrance door is &pound;180; larger sites get clear per-door rates.</p>
             </div>
 
             <!-- Pricing Tiers -->
@@ -555,15 +555,11 @@
                 <div class="footer-links">
                     <h4>Areas</h4>
                     <ul>
-                        <li><a href="/buckinghamshire-fire-door-inspections">Buckinghamshire</a></li>
-                        <li><a href="/berkshire-fire-door-inspections">Berkshire</a></li>
-                        <li><a href="/reading-fire-door-inspections">Reading</a></li>
-                        <li><a href="/slough-fire-door-inspections">Slough</a></li>
+                        <li><a href="/slough-fire-door-inspections">Slough, Windsor &amp; Maidenhead</a></li>
+                        <li><a href="/reading-fire-door-inspections">Reading &amp; West Berkshire</a></li>
+                        <li><a href="/buckinghamshire-fire-door-inspections">Buckinghamshire &amp; Milton Keynes</a></li>
                         <li><a href="/oxford-fire-door-inspections">Oxfordshire</a></li>
                         <li><a href="/london-fire-door-inspections">London</a></li>
-                        <li><a href="/milton-keynes-fire-door-inspections">Milton Keynes</a></li>
-                        <li><a href="/surrey-fire-door-inspections">Surrey</a></li>
-                        <li><a href="/hertfordshire-fire-door-inspections">Hertfordshire</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact-col">
@@ -644,7 +640,10 @@
 
             // Calculate price range
             var lowPrice, highPrice;
-            if (doors <= 25) {
+            if (doors === 1) {
+                lowPrice = 180;
+                highPrice = lowPrice;
+            } else if (doors <= 25) {
                 lowPrice = Math.max(300, doors * 15);
                 highPrice = lowPrice;
             } else if (doors <= 75) {
