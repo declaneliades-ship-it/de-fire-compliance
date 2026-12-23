@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, phone, postcode, organisation, sector, doors, service, message, source, estimatedPrice } = req.body || {};
+  const { name, email, phone, postcode, organisation, sector, doors, service, message, source, estimatedPrice, attribution } = req.body || {};
 
   // --- Validation ---
   if (!name || typeof name !== 'string' || name.trim().length < 1) {
@@ -29,6 +29,15 @@ export default async function handler(req, res) {
     service: sanitise(service),
     message: typeof message === 'string' ? message.trim().slice(0, 5000) : '',
     source: sanitise(source),
+  };
+  const attr = attribution && typeof attribution === 'object' ? attribution : {};
+  const leadSource = {
+    channel: sanitise(attr.channel) || 'Unknown',
+    landingPage: sanitise(attr.landing_page),
+    referrer: sanitise(attr.referrer),
+    campaign: sanitise(attr.campaign),
+    term: sanitise(attr.term),
+    gclid: sanitise(attr.gclid),
   };
 
   // --- Send emails via Resend ---
@@ -59,6 +68,10 @@ export default async function handler(req, res) {
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Approx Doors</td><td style="padding:6px 0">${escapeHtml(row.doors || '—')}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Service</td><td style="padding:6px 0">${escapeHtml(serviceLabel)}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Source Page</td><td style="padding:6px 0">${escapeHtml(row.source || '/')}</td></tr>
+          <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Lead Source</td><td style="padding:6px 0">${escapeHtml(leadSource.channel)}</td></tr>
+          <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">First Page Visited</td><td style="padding:6px 0">${escapeHtml(leadSource.landingPage || '—')}</td></tr>
+          ${leadSource.campaign || leadSource.term ? `<tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Campaign / Term</td><td style="padding:6px 0">${escapeHtml([leadSource.campaign, leadSource.term].filter(Boolean).join(' / '))}</td></tr>` : ''}
+          ${leadSource.gclid ? `<tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Google Click ID</td><td style="padding:6px 0;font-size:11px;color:#94a3b8">${escapeHtml(leadSource.gclid)}</td></tr>` : ''}
           ${estimatedPrice ? `<tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Estimated Price</td><td style="padding:6px 0;font-size:16px;font-weight:700;color:#059669">${escapeHtml(estimatedPrice)}</td></tr>` : ''}
         </table>
         ${row.message ? `<h3 style="margin:20px 0 8px">Message</h3><p style="white-space:pre-wrap;font-size:14px;color:#1e293b">${escapeHtml(row.message)}</p>` : ''}

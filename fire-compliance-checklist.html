@@ -512,7 +512,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=20261223"></script>
+    <script src="/js/main.js?v=2026122302"></script>
     <script>
     (function () {
         var gateBtn = document.getElementById('gateBtn');
@@ -540,7 +540,8 @@
                 phone: '',
                 message: 'Lead magnet download – Role: ' + (role || 'Not specified'),
                 service: 'fire-compliance-checklist',
-                source: '/fire-compliance-checklist'
+                source: '/fire-compliance-checklist',
+                attribution: window.deLeadSource ? window.deLeadSource() : null
             };
 
             fetch('/api/enquiry', {

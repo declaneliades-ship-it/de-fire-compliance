@@ -580,7 +580,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=20261223"></script>
+    <script src="/js/main.js?v=2026122302"></script>
     <script>
     // Auto-scroll to calculator if hash present
     if (window.location.hash === '#calculator') {
@@ -720,7 +720,8 @@
                 estimatedPrice: estimatedPrice,
                 service: 'quote-calculator',
                 source: '/quote-calculator',
-                message: contextMsg
+                message: contextMsg,
+                attribution: window.deLeadSource ? window.deLeadSource() : null
             };
 
             fetch('/api/enquiry', {
@@ -819,6 +820,7 @@
                         phone: phone,
                         service: 'callback-request',
                         source: '/quote-calculator',
+                        attribution: window.deLeadSource ? window.deLeadSource() : null,
                         message: 'Post-submit callback request. Estimated price: ' + (document.getElementById('resultPrice').textContent || 'N/A')
                     })
                 }).finally(function () {

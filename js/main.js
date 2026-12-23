@@ -1,3 +1,44 @@
+// --- Lead source: remember how this visit arrived, so enquiries record it ---
+(function () {
+    var KEY = 'de_lead_source';
+    function classify(p, ref) {
+        if (p.gclid || p.gbraid || p.wbraid || /cpc|ppc|paid/i.test(p.utm_medium || '')) return 'Google Ads';
+        if (p.utm_source) return 'Campaign: ' + p.utm_source;
+        if (!ref) return 'Direct';
+        if (/(^|\.)google\./i.test(ref)) return 'Google search';
+        if (/(^|\.)(bing|duckduckgo|yahoo|ecosia)\./i.test(ref)) return 'Other search';
+        if (/(^|\.)(linkedin|facebook|instagram|x|twitter)\./i.test(ref)) return 'Social: ' + ref;
+        return 'Referral: ' + ref;
+    }
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var p = {};
+        ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term'].forEach(function (k) {
+            if (params.get(k)) p[k] = params.get(k).slice(0, 200);
+        });
+        var ref = '';
+        if (document.referrer) {
+            var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+            if (host !== window.location.hostname.replace(/^www\./, '')) ref = host;
+        }
+        var existing = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        // Keep the first arrival of the visit, unless a new ad click or campaign arrives
+        if (!existing || Object.keys(p).length) {
+            sessionStorage.setItem(KEY, JSON.stringify({
+                channel: classify(p, ref),
+                landing_page: window.location.pathname,
+                referrer: ref,
+                campaign: p.utm_campaign || '',
+                term: p.utm_term || '',
+                gclid: p.gclid || p.gbraid || p.wbraid || ''
+            }));
+        }
+    } catch (e) { /* storage blocked: enquiries still send without a source */ }
+    window.deLeadSource = function () {
+        try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+    };
+})();
+
 /* ===================================
    DE Fire Compliance — Main JS
    =================================== */
@@ -189,7 +230,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 postcode: (formData.get('postcode') || '').trim(),
                 service: formData.get('service') || '',
                 message: (formData.get('message') || '').trim(),
-                source: window.location.pathname
+                source: window.location.pathname,
+                attribution: window.deLeadSource ? window.deLeadSource() : null
             };
 
             fetch('/api/enquiry', {
