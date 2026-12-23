@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, phone, organisation, sector, doors, service, message, source, estimatedPrice } = req.body || {};
+  const { name, email, phone, postcode, organisation, sector, doors, service, message, source, estimatedPrice } = req.body || {};
 
   // --- Validation ---
   if (!name || typeof name !== 'string' || name.trim().length < 1) {
@@ -22,6 +22,7 @@ export default async function handler(req, res) {
     name: sanitise(name),
     email: sanitise(email),
     phone: sanitise(phone),
+    postcode: sanitise(postcode),
     organisation: sanitise(organisation),
     sector: sanitise(sector),
     doors: sanitise(doors),
@@ -54,6 +55,7 @@ export default async function handler(req, res) {
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Phone</td><td style="padding:6px 0"><a href="tel:${escapeHtml(row.phone)}">${escapeHtml(row.phone)}</a></td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Organisation</td><td style="padding:6px 0">${escapeHtml(row.organisation || '—')}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Sector</td><td style="padding:6px 0">${escapeHtml(sectorLabel)}</td></tr>
+          <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Postcode</td><td style="padding:6px 0">${escapeHtml(row.postcode || '—')}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Approx Doors</td><td style="padding:6px 0">${escapeHtml(row.doors || '—')}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Service</td><td style="padding:6px 0">${escapeHtml(serviceLabel)}</td></tr>
           <tr><td style="padding:6px 16px 6px 0;font-weight:bold;color:#64748b">Source Page</td><td style="padding:6px 0">${escapeHtml(row.source || '/')}</td></tr>

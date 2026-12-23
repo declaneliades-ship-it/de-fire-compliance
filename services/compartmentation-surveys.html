@@ -108,7 +108,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=20261223">
     <!-- Microsoft Clarity -->
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -152,7 +152,7 @@
             <h1>Fire Compartmentation<br>Surveys</h1>
             <p class="hero-subtitle">Find the hidden breaches in your fire-resisting walls, floors and ceilings &mdash; photographed, located, rated and scoped for repair.</p>
             <div class="hero-cta">
-                <a href="#contact" class="btn btn-primary btn-lg">Book a Survey</a>
+                <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
                 <a href="#process" class="btn btn-outline btn-lg">How It Works</a>
             </div>
             <div class="hero-trust">
@@ -440,68 +440,37 @@
                 </div>
                 <form class="contact-form" id="contactForm">
                     <input type="hidden" name="source" value="/services/compartmentation-surveys">
+                    <input type="hidden" name="service" value="compartmentation-survey">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="name">Full Name *</label>
+                            <label for="name">Name *</label>
                             <input type="text" id="name" name="name" required autocomplete="name">
                         </div>
                         <div class="form-group">
-                            <label for="email">Email Address *</label>
-                            <input type="email" id="email" name="email" required autocomplete="email">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" inputmode="email">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="phone">Phone Number *</label>
-                            <input type="tel" id="phone" name="phone" required autocomplete="tel">
+                            <label for="postcode">Building Postcode</label>
+                            <input type="text" id="postcode" name="postcode" autocomplete="postal-code" placeholder="e.g. W5 2AA">
                         </div>
                         <div class="form-group">
-                            <label for="organisation">Organisation</label>
-                            <input type="text" id="organisation" name="organisation" autocomplete="organization">
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="sector">Sector</label>
-                            <select id="sector" name="sector">
-                                <option value="">Select your sector</option>
-                                <option value="facilities-management">Facilities Management</option>
-                                <option value="housing-association">Housing Association</option>
-                                <option value="care-home">Care Home</option>
-                                <option value="nhs-healthcare">NHS / Healthcare</option>
-                                <option value="commercial">Commercial / Offices</option>
-                                <option value="managing-agent">Managing Agent</option>
-                                <option value="contractor">Main / Principal Contractor</option>
-                                <option value="education">Education</option>
-                                <option value="leaseholder">Leaseholder / flat owner</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="doors">Number of Floors (approx.)</label>
-                            <input type="text" id="doors" name="doors" placeholder="e.g. 40">
+                            <label for="doors">Roughly How Many Doors?</label>
+                            <input type="text" id="doors" name="doors" inputmode="numeric" placeholder="e.g. 40 (a guess is fine)">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="service">Service Required</label>
-                        <select id="service" name="service">
-                            <option value="">Select a service</option>
-                            <option value="fire-door-inspection">Fire Door Inspection</option>
-                            <option value="remedial-works">Fire Door Remedial Works / Repairs</option>
-                            <option value="compartmentation-survey" selected>Compartmentation Survey</option>
-                            <option value="fire-stopping-remedials">Fire Stopping Works</option>
-                            <option value="fire-stopping-survey">Fire Stopping Survey</option>
-                            <option value="both">Fire Doors + Compartmentation</option>
-                            <option value="multi-site">Multi-Site Programme</option>
-                            <option value="not-sure">Not Sure &mdash; Need Advice</option>
-                        </select>
+                        <label for="phone">Phone <span style="font-weight:400;opacity:.7">(optional, for a quicker call back)</span></label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel">
                     </div>
                     <div class="form-group">
-                        <label for="message">Tell Us About Your Requirements</label>
-                        <textarea id="message" name="message" rows="4" placeholder="Building type, number of floors, location, existing inspection or FRA findings, deadlines..."></textarea>
+                        <label for="message">Anything Else? <span style="font-weight:400;opacity:.7">(optional)</span></label>
+                        <textarea id="message" name="message" rows="3" placeholder="Number of floors, FRA actions, deadlines..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-submit">Send Enquiry</button>
-                    <p class="form-note">We respond within 24 hours. Your information is kept confidential.</p>
+                    <button type="submit" class="btn btn-primary btn-lg btn-submit">Get My Quote</button>
+                    <p class="form-note">Takes 30 seconds. We reply within 24 hours with a fixed-price quote.</p>
                 </form>
             </div>
         </div>
@@ -554,6 +523,7 @@
         </div>
     </footer>
 
-    <script src="/js/main.js?v=20261222"></script>
+    <script src="/js/main.js?v=20261223"></script>
+<div class="mobile-quote-bar"><a href="#contact" class="btn btn-primary">Get a Survey Quote</a></div>
 </body>
 </html>

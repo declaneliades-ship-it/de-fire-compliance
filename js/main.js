@@ -129,6 +129,15 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('scroll', checkFadeIn, { passive: true });
     checkFadeIn();
 
+    // --- Mobile quote bar: hide while the enquiry form is on screen ---
+    var quoteBar = document.querySelector('.mobile-quote-bar');
+    var contactSection = document.getElementById('contact');
+    if (quoteBar && contactSection && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            quoteBar.classList.toggle('is-hidden', entries[0].isIntersecting);
+        }, { threshold: 0.05 }).observe(contactSection);
+    }
+
     // --- Contact form handling ---
     var contactForm = document.getElementById('contactForm');
 
@@ -156,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Validation
             formError.style.display = 'none';
 
-            if (!name || !email || !phone) {
+            if (!name || !email || (contactForm.elements.phone && contactForm.elements.phone.required && !phone)) {
                 formError.textContent = 'Please fill in all required fields.';
                 formError.style.display = 'block';
                 return;
@@ -177,6 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 organisation: (formData.get('organisation') || '').trim(),
                 sector: formData.get('sector') || '',
                 doors: (formData.get('doors') || '').trim(),
+                postcode: (formData.get('postcode') || '').trim(),
                 service: formData.get('service') || '',
                 message: (formData.get('message') || '').trim(),
                 source: window.location.pathname

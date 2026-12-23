@@ -1987,3 +1987,17 @@ a:hover { color: var(--color-accent-light); }
         grid-template-columns: 1fr;
     }
 }
+
+/* mobile-quote-bar */
+.mobile-quote-bar { display: none; }
+@media (max-width: 768px) {
+    .mobile-quote-bar {
+        display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(255,255,255,0.97); box-shadow: 0 -2px 12px rgba(0,0,0,0.12);
+    }
+    .mobile-quote-bar .btn { flex: 1; text-align: center; padding: 12px 8px; }
+    .mobile-quote-bar .btn-outline { color: var(--color-text, #1e293b); border-color: #cbd5e1; background: #fff; }
+    .mobile-quote-bar.is-hidden { display: none; }
+    body:has(.mobile-quote-bar) { padding-bottom: 72px; }
+}
