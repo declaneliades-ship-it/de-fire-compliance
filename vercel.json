@@ -140,6 +140,10 @@
     {
       "source": "/blog",
       "destination": "/blog/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
     }
   ],
   "redirects": [
@@ -211,6 +215,11 @@
     {
       "source": "/flat-entrance-fire-door-repairs.html",
       "destination": "/flat-entrance-fire-door-repairs",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
       "permanent": true
     }
   ]
