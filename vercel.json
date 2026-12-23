@@ -70,8 +70,16 @@
       "destination": "/flat-entrance-fire-door-repairs.html"
     },
     {
-      "source": "/services/fire-stopping-compartmentation",
-      "destination": "/services/fire-stopping-compartmentation.html"
+      "source": "/services/fire-door-remedial-works",
+      "destination": "/services/fire-door-remedial-works.html"
+    },
+    {
+      "source": "/services/compartmentation-surveys",
+      "destination": "/services/compartmentation-surveys.html"
+    },
+    {
+      "source": "/services/fire-stopping",
+      "destination": "/services/fire-stopping.html"
     },
     {
       "source": "/quote-calculator",
@@ -220,6 +228,31 @@
     {
       "source": "/privacy.html",
       "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/services/fire-stopping-compartmentation",
+      "destination": "/services/compartmentation-surveys",
+      "permanent": true
+    },
+    {
+      "source": "/services/fire-stopping-compartmentation.html",
+      "destination": "/services/compartmentation-surveys",
+      "permanent": true
+    },
+    {
+      "source": "/services/fire-door-remedial-works.html",
+      "destination": "/services/fire-door-remedial-works",
+      "permanent": true
+    },
+    {
+      "source": "/services/compartmentation-surveys.html",
+      "destination": "/services/compartmentation-surveys",
+      "permanent": true
+    },
+    {
+      "source": "/services/fire-stopping.html",
+      "destination": "/services/fire-stopping",
       "permanent": true
     }
   ]
